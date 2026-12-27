@@ -1,0 +1,212 @@
+/* BISA colors: change them here */
+:root {
+  --navy: #12306b;        /* text */
+  --blue: #1d5fd1;        /* title bar, borders, big button */
+  --night: #0b1f4d;       /* space background */
+  --light-blue: #8fc0ff;  /* lines on the dark background */
+  --yellow: #ffd23f;      /* chosen language, target letter */
+  --light-yellow: #fff4c2;
+  --pale-blue: #e6f1ff;   /* step boxes */
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding-bottom: 24px;
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", Verdana, sans-serif;
+  font-size: 22px; line-height: 1.3; text-align: center;
+  color: white;
+  background:  /* small stars and a soft blue glow on a night sky */
+    radial-gradient(circle at 12% 18%, white 1.5px, transparent 2.5px) 0 0 / 310px 290px,
+    radial-gradient(circle at 63% 71%, white 1px, transparent 2px) 0 0 / 230px 370px,
+    radial-gradient(circle at 78% 34%, var(--light-blue) 2px, transparent 3px) 0 0 / 430px 390px,
+    radial-gradient(circle at 37% 88%, var(--yellow) 2px, transparent 3px) 0 0 / 530px 470px,
+    radial-gradient(1100px 800px at 50% 260px, #1f4aa3, transparent) no-repeat,
+    var(--night);
+}
+
+/* Icons */
+#icons { position: absolute; }
+.icon { width: 1.2em; height: 1.2em; vertical-align: -0.25em; }
+
+/* Title */
+h1 {
+  margin: 0; padding: 14px 16px;
+  font-size: clamp(26px, 3.4vw, 40px); font-weight: normal; line-height: 1.2; text-wrap: balance;
+  color: white; background: var(--blue); border-bottom: 8px solid var(--yellow);
+}
+#brand { color: var(--yellow); }
+
+/* Buttons */
+button {
+  min-height: 60px; padding: 10px 28px;
+  font: inherit; font-size: 24px; color: var(--navy); background: white;
+  border: 4px solid var(--blue); border-radius: 20px; cursor: pointer;
+  --edge: #123f91; box-shadow: 0 5px 0 var(--edge);  /* looks like a real button */
+}
+button:hover { background: var(--light-yellow); }
+button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--edge); }
+button:focus-visible { outline: 5px solid var(--blue); outline-offset: 3px; }
+
+#languages { display: flex; justify-content: center; gap: 16px; padding: 16px 16px 0; }
+#languages button { flex: 0 1 210px; padding: 10px 8px; color: white; background: var(--navy); border-color: var(--light-blue); --edge: #5a86c4; }
+#languages button:hover { background: var(--blue); }
+#languages button:focus-visible { outline-color: white; }
+#languages button.active { color: var(--navy); background: var(--yellow); border-color: white; --edge: #c98a00; }
+#languages button.active::before {  /* check mark: two sides of a small box, turned */
+  content: ""; display: inline-block; width: 10px; height: 19px; margin-right: 14px;
+  border: solid var(--navy); border-width: 0 5px 5px 0; transform: translateY(-2px) rotate(45deg);
+}
+
+#info { width: fit-content; margin: 16px auto 10px; padding: 2px 20px; font-size: 20px; background: var(--night); border-radius: 20px; }
+
+/* Phone: one column. Laptop: camera left, tutor right. */
+#main { display: grid; gap: 24px; max-width: 1112px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 860px) {
+  #main {
+    --camera: clamp(480px, (100vh - 300px) * 4 / 3, 640px);  /* smaller on a short screen, so no scrolling */
+    grid-template-columns: minmax(0, var(--camera)) minmax(360px, 440px);
+    justify-content: center;
+  }
+}
+
+/* Camera */
+#stage { position: relative; width: 100%; max-width: 640px; margin: 0 auto; }
+canvas {
+  display: block; width: 100%; transform: scaleX(-1);  /* like a mirror */
+  border: 6px solid var(--yellow); border-radius: 28px; background: var(--navy); box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+}
+video { position: absolute; width: 1px; height: 1px; opacity: 0; }  /* the canvas shows the camera */
+#guess { margin: 10px 0 0; font-size: 48px; line-height: 1.2; color: var(--yellow); background: var(--night); border-radius: 20px; }
+
+/* Tutor card */
+#tutor {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center;
+  width: 100%; max-width: 640px; margin: 0 auto; padding: 20px;
+  align-content: space-between;  /* as tall as the camera side */
+  color: var(--navy); background: white; border: 6px solid var(--yellow); border-radius: 28px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+}
+#tutor p { margin: 0; }
+#target {
+  display: block; margin-top: 10px; padding: 8px 0;
+  font-size: 96px; line-height: 1.1; background: var(--yellow); border-radius: 24px; box-shadow: inset 0 -6px 0 #f0b400;
+}
+#ref { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 24px; }
+#feedback, #points, #skip { grid-column: 1 / -1; }
+#feedback { position: relative; padding: 12px; font-size: 28px; border-radius: 20px; }
+/* look.js picks one of these three */
+#feedback.hold { background: #dfe3ea; }
+#feedback.try-again { background: #ff9f2e; }
+#feedback.correct { color: white; background: #1b7a35; animation: happy 0.8s ease-out; }
+#feedback.correct::before, #feedback.correct::after {  /* two stars jump out */
+  content: ""; position: absolute; top: 12px; width: 36px; height: 36px; background: #ffb400;
+  clip-path: polygon(50% 2%, 65% 31%, 98% 37%, 75% 60%, 79% 92%, 50% 78%, 21% 92%, 25% 60%, 2% 37%, 35% 31%);
+  opacity: 0; animation: star 0.9s ease-out;
+}
+#feedback.correct::before { left: 16%; --turn: -140deg; }
+#feedback.correct::after { right: 16%; --turn: 140deg; }
+#points { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 8px; font-size: 28px; background: var(--pale-blue); border-radius: 20px; }
+#score { font-size: 36px; line-height: 1; }
+#skip { color: white; background: var(--blue); }
+#skip:hover { background: var(--navy); }
+
+/* Phone only: the letter and the photo move right above the camera */
+@media (max-width: 859px) {
+  h1 { padding: 8px 16px; }
+  #languages { padding-top: 12px; }
+  #languages button, #skip { touch-action: manipulation; }  /* fast taps, no zoom by accident */
+  #info { margin: 14px auto 8px; }
+
+  #main { grid-template-columns: 1fr 136px; gap: 12px; max-width: 672px; }
+  #tutor { display: contents; }  /* its parts now sit directly in #main */
+  #stage { order: 1; grid-column: 1 / -1; }
+  #feedback { order: 2; }
+  #points { order: 3; }
+  #skip { order: 4; border-color: var(--light-blue); --edge: #5a86c4; }
+  #skip:hover { background: var(--blue); }  /* a finger has no hover */
+
+  #ask, #ref { border: 4px solid var(--yellow); border-radius: 24px; }
+  #ref { align-self: center; }
+  #ask { min-height: 136px; padding: 8px; font-size: 20px; background: white; }  /* grows if the words need 2 lines */
+  #target { margin-top: 6px; padding: 0; font-size: 72px; border-radius: 16px; }
+  #tutor #feedback { margin: 0 14px; }  /* room for the happy jump */
+  #points { justify-self: center; padding: 6px 24px; color: white; background: var(--night); }
+}
+
+/* How to use BISA, and Tips */
+#help {
+  width: calc(100% - 32px); max-width: 1080px; margin: 28px auto 0; padding: 20px;
+  color: var(--navy); background: white; border: 6px solid var(--yellow); border-radius: 28px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+}
+#help h2 { margin: 0 0 14px; font-size: 32px; font-weight: normal; line-height: 1.2; }
+#help ol {
+  display: grid; gap: 16px;
+  margin: 0 0 24px; padding: 0; list-style: none; counter-reset: step;
+}
+@media (min-width: 600px) { #help ol { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 860px) { #help ol { grid-template-columns: repeat(4, 1fr); } }
+#help ol li { position: relative; padding: 16px; background: var(--pale-blue); border-radius: 20px; counter-increment: step; }
+#help ol li::before {  /* the step number */
+  content: counter(step); position: absolute; top: 12px; left: 12px;
+  width: 40px; line-height: 40px; color: white; background: var(--blue); border-radius: 50%;
+}
+#help li .icon { display: block; width: 64px; height: 64px; margin: 0 auto 10px; }
+#help ul { margin: 0; padding: 16px 16px 16px 44px; text-align: left; background: var(--light-yellow); border-radius: 20px; }
+#help ul li + li { margin-top: 8px; }
+#help ul li::marker { color: var(--blue); }
+
+/* Rocket and atom: under the page on a phone, beside the page on a laptop */
+#space { display: flex; justify-content: center; align-items: center; gap: 48px; margin-top: 28px; }
+#space svg { width: 90px; }
+#rocket { animation: float 4s ease-in-out infinite alternate; }
+#atom { animation: spin 24s linear infinite; }
+@media (min-width: 1250px) {
+  #space { margin: 0; }
+  #space svg {
+    --side: calc((100vw - 1104px) / 2);  /* empty space beside the page */
+    --size: min(var(--side) - 28px, 130px);
+    position: fixed; width: var(--size);
+  }
+  #rocket { left: calc((var(--side) - var(--size)) / 2); bottom: 90px; }
+  #atom { right: calc((var(--side) - var(--size)) / 2); top: 130px; }
+}
+@keyframes float { to { transform: translateY(-24px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes happy {
+  25% { transform: scale(1.1) rotate(-2deg); }
+  50% { transform: scale(1.05) rotate(2deg); }
+  75% { transform: scale(1.03) rotate(-1deg); }
+}
+@keyframes star {
+  0% { opacity: 1; transform: scale(0.4); }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-70px) scale(1.3) rotate(var(--turn)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #space svg, #feedback.correct, #feedback.correct::before, #feedback.correct::after { animation: none; }
+}
+
+/* Meet the Creator. Phone: photo on top. Laptop: photo left, words right. */
+#creator {
+  display: grid; gap: 20px; justify-items: center;
+  width: calc(100% - 32px); max-width: 1080px; margin: 28px auto 0; padding: 20px;
+  color: var(--navy); background: white; border: 6px solid var(--yellow); border-radius: 28px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+}
+#creator h2, #creator h3 { margin: 0; font-weight: normal; line-height: 1.2; }
+#creator h2 { font-size: 28px; }
+#creator h3 { margin-top: 20px; font-size: 26px; }
+#creator img {
+  width: 160px; height: 160px; object-fit: cover; border-radius: 50%;
+  margin: 6px; box-shadow: 0 0 0 6px var(--blue);  /* blue ring around the photo */
+}
+#creator p { margin: 10px 0 0; line-height: 1.5; text-align: left; }
+#creator .name { margin: 0; font-size: 34px; line-height: 1.2; text-align: center; }
+#creator .age { margin-top: 6px; font-size: 20px; line-height: 1.3; text-align: center; text-wrap: balance; }
+@media (min-width: 860px) {
+  #creator { grid-template-columns: auto 1fr; gap: 20px 32px; align-items: start; padding: 24px 32px 28px; }
+  #creator h2 { grid-column: 1 / -1; }
+  #creator h3, #creator .name, #creator .age { text-align: left; }
+  #creator .name { font-size: 40px; }
+}

@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+web_cadangan/
+cadangan_bisindo.csv
+.DS_Store
